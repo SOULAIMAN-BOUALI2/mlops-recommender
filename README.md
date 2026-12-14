@@ -1,4 +1,3 @@
-cat << 'EOF' > README.md
 # MLOps Recommender System (MovieLens 1M)
 
 Projet de système de recommandation de films basé sur le jeu de données **MovieLens 1M**, structuré selon les bonnes pratiques **MLOps** : séparation de la configuration et du code, *Data Lineage*, suivi d'expériences avec **MLflow** et versionnement des données avec **DVC**.
@@ -75,4 +74,3 @@ Téléchargez et extrayez l'archive MovieLens 1M dans `data/raw/` :
 ## Configuration
 
 Tous les chemins de fichiers, hyperparamètres (`n_factors`, `n_epochs`, `lr_all`, `reg_all`, `seed`) et paramètres de déploiement (`host`, `port`, `threshold`) sont centralisés dans `configs/config.yaml` afin d'assurer la reproductibilité et d'éviter toute valeur codée en dur dans les scripts.
-EOF
