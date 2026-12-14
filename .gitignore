@@ -1,0 +1,20 @@
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# Ne PAS ignorer les métadonnées et ?ichiers pointeurs DVC
+!*.dvc
+!data/**/.dvc
+!data/**/.gitignore
+# Fichiers temporaires et verrous de DVC
+.dvc/tmp/
+# Modèles (gérés par ML?low / DVC)
+models/*.pkl
+models/*.onnx
+# Environnements
+.env
+venv/
+__pycache__/
+*.pyc
+# Jupyter
+.ipynb_checkpoints/
