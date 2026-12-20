@@ -1,0 +1,70 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/data/preprocess.py
+    deps:
+    - path: configs/config.yaml
+      hash: md5
+      md5: 59d5cf2f5afae374a1340ac47baeaf41
+      size: 299
+    - path: data/raw/ml-1m/movies.dat
+      hash: md5
+      md5: ef9fd9ff8d1b33faf73e2122c371e910
+      size: 171308
+    - path: data/raw/ml-1m/ratings.dat
+      hash: md5
+      md5: a89aa3591bc97d6d4e0c89459ff39362
+      size: 24594131
+    - path: src/data/preprocess.py
+      hash: md5
+      md5: 96b6d2e4d699a25f0d98b01c157bb7b2
+      size: 2626
+    outs:
+    - path: data/processed/metrics.json
+      hash: md5
+      md5: 63cc4a1cd40801e05a64f610d1ece955
+      size: 140
+    - path: data/processed/ratings_clean.csv
+      hash: md5
+      md5: 44dd49676ce59308ed6b4afa184e9b5e
+      size: 41247846
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 75a7a52ae0dd35f4e86311d2bc45b504
+      size: 10130488
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 28f20bf563a38f24b6c8c53ec7cb5d3d
+      size: 31117417
+  train:
+    cmd: python src/models/train.py
+    deps:
+    - path: configs/config.yaml
+      hash: md5
+      md5: 59d5cf2f5afae374a1340ac47baeaf41
+      size: 299
+    - path: data/processed/ratings_clean.csv
+      hash: md5
+      md5: 44dd49676ce59308ed6b4afa184e9b5e
+      size: 41247846
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 75a7a52ae0dd35f4e86311d2bc45b504
+      size: 10130488
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 28f20bf563a38f24b6c8c53ec7cb5d3d
+      size: 31117417
+    - path: src/models/train.py
+      hash: md5
+      md5: e580ef6d61908be927eb1728990e7b83
+      size: 2705
+    outs:
+    - path: models/metrics.json
+      hash: md5
+      md5: 662bb575ad9ae043a2d2f76e54fc3739
+      size: 33
+    - path: models/recommender.pkl
+      hash: md5
+      md5: fde4fd830d5804c727ab0330c7924881
+      size: 88903

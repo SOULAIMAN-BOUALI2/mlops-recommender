@@ -8,6 +8,7 @@ data/raw/ml-1m/*
 
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/metrics.json
 
 # Ne PAS ignorer les métadonnées et fichiers pointeurs DVC
 !*.dvc
