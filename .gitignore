@@ -1,20 +1,35 @@
+# Données brutes et traitées (gérées par DVC)
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/ml-1m/
+data/raw/ml-1m/*
+!data/raw/ml-1m/*.dvc
+!data/raw/ml-1m/.gitignore
+
 data/processed/*
 !data/processed/.gitkeep
-# Ne PAS ignorer les métadonnées et ?ichiers pointeurs DVC
+
+# Ne PAS ignorer les métadonnées et fichiers pointeurs DVC
 !*.dvc
-!data/**/.dvc
+!data/**/*.dvc
 !data/**/.gitignore
-# Fichiers temporaires et verrous de DVC
+
+# Fichiers temporaires et cache local de DVC
 .dvc/tmp/
-# Modèles (gérés par ML?low / DVC)
+.dvc/cache/
+
+# Modèles et stockage local MLflow
 models/*.pkl
 models/*.onnx
+mlruns/
+mlflow.db
+
 # Environnements
 .env
 venv/
+.venv/
 __pycache__/
 *.pyc
+
 # Jupyter
 .ipynb_checkpoints/
